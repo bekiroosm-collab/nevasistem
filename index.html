@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NevaOS v4.0 | Artist & Entrepreneur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toast" class="toast">İşlem Başarılı</div>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-layer-group logo-icon"></i>
+                <div>
+                    <h2>Neva<span>OS</span></h2>
+                    <p class="subtitle">System v4.0 Artist Edt.</p>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <button class="menu-item active" onclick="switchTab('dashboard')">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </button>
+                
+                <div class="menu-label">İŞ & YÖNETİM</div>
+                
+                <button class="menu-item" onclick="switchTab('esnafpro')">
+                    <i class="fa-solid fa-store"></i> EsnafPro Yönetim
+                </button>
+                <button class="menu-item" onclick="switchTab('neva-leads')">
+                    <i class="fa-solid fa-magnifying-glass-location"></i> Müşteri Avcısı
+                </button>
+                <button class="menu-item" onclick="switchTab('customers')">
+                    <i class="fa-solid fa-users"></i> CRM (Müşteriler)
+                </button>
+                <button class="menu-item" onclick="switchTab('finance')">
+                    <i class="fa-solid fa-wallet"></i> Finans & Gelir
+                </button>
+                <button class="menu-item" onclick="switchTab('project81')">
+                    <i class="fa-solid fa-map-location-dot"></i> 81 Gün / 81 Site
+                </button>
+
+                <div class="menu-label">SANAT & MEDYA</div>
+
+                <button class="menu-item" onclick="switchTab('music-career')">
+                    <i class="fa-solid fa-music"></i> Müzik Kariyeri <span class="badge-new">YENİ</span>
+                </button>
+                <button class="menu-item" onclick="switchTab('social')">
+                    <i class="fa-solid fa-hashtag"></i> Sosyal Medya
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="menu-item" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon"></i> Tema Değiştir
+                </button>
+                <button class="menu-item" onclick="exportData()">
+                    <i class="fa-solid fa-download"></i> Yedekle
+                </button>
+                <div class="user-card">
+                    <div class="avatar">B</div>
+                    <div class="info">
+                        <h4>Bekir</h4>
+                        <span>Artist & Dev • Çankırı</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="welcome-text">
+                    <h1 id="page-title">Genel Bakış</h1>
+                    <p id="date-display">Yükleniyor...</p>
+                </div>
+            </header>
+
+            <section id="dashboard" class="tab-content active">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="icon-box green"><i class="fa-solid fa-turkish-lira-sign"></i></div>
+                        <div>
+                            <h3>Net Kasa</h3>
+                            <h2 id="dash-net-income">₺0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box orange"><i class="fa-solid fa-music"></i></div>
+                        <div>
+                            <h3>Toplam Stream</h3>
+                            <h2 id="dash-streams">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box blue"><i class="fa-solid fa-store"></i></div>
+                        <div>
+                            <h3>EsnafPro Lisans</h3>
+                            <h2 id="dash-licenses">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>📊 Finansal Özet</h3>
+                        </div>
+                        <div class="finance-summary-row">
+                            <span>Toplam Gelir:</span>
+                            <span class="text-success" id="dash-total-in">₺0</span>
+                        </div>
+                        <div class="finance-summary-row">
+                            <span>Toplam Gider:</span>
+                            <span class="text-danger" id="dash-total-out">₺0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>📌 Hızlı Notlar & Lyrics</h3>
+                        </div>
+                        <textarea id="quick-note" placeholder="Şarkı sözü, fikir veya yapılacaklar..." oninput="saveQuickNote()"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section id="esnafpro" class="tab-content">
+                <div class="stats-container">
+                    <div class="stat-card compact">
+                        <div class="icon-box blue"><i class="fa-solid fa-server"></i></div>
+                        <div><h5>Sistem Durumu</h5><span class="text-success">● Online</span></div>
+                    </div>
+                    <div class="stat-card compact">
+                        <div class="icon-box purple"><i class="fa-solid fa-code-branch"></i></div>
+                        <div><h5>Versiyon</h5><span>v1.2.4</span></div>
+                    </div>
+                    <div class="stat-card compact">
+                        <div class="icon-box green"><i class="fa-solid fa-key"></i></div>
+                        <div><h5>Aktif Lisans</h5><span id="ep-license-count">0</span></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel full-height">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-magnifying-glass"></i> Potansiyel Esnaf Bul</h3>
+                        </div>
+                        <div class="finder-tools">
+                            <input type="text" id="ep-search-city" placeholder="Şehir (Örn: Çankırı)">
+                            <select id="ep-search-sector">
+                                <option value="cafe">Kafe / Restoran</option>
+                                <option value="market">Market / Bakkal</option>
+                                <option value="kuafor">Kuaför / Berber</option>
+                            </select>
+                            <button class="btn-primary" onclick="simulateEsnafSearch()">Tara</button>
+                        </div>
+                        <div class="leads-list" id="ep-leads-results">
+                            <div class="empty-state">Arama yapmak için kriterleri seçip 'Tara' butonuna bas.</div>
+                        </div>
+                    </div>
+
+                    <div class="panel full-height">
+                        <div class="panel-header">
+                            <h3>Lisanslar</h3>
+                            <button class="btn-small btn-success" onclick="openModal('licenseModal')">+ Lisans Oluştur</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead><tr><th>Firma</th><th>Bitiş</th><th>Durum</th></tr></thead>
+                                <tbody id="ep-license-list"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="neva-leads" class="tab-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>🌍 Web Tasarım Müşteri Avcısı</h3>
+                        <p class="text-muted">Google Haritalar simülasyonu ile web sitesi olmayan işletmeleri bul.</p>
+                    </div>
+                    <div class="finder-box">
+                        <div class="finder-input-group">
+                            <input type="text" id="nl-keyword" placeholder="Anahtar Kelime (Örn: Diş Kliniği, Avukat)">
+                            <button class="btn-primary" onclick="simulateWebLeadSearch()"><i class="fa-solid fa-radar"></i> Taramayı Başlat</button>
+                        </div>
+                    </div>
+                    <div class="leads-grid" id="nl-results">
+                        </div>
+                </div>
+            </section>
+
+            <section id="music-career" class="tab-content">
+                <div class="music-hero">
+                    <div class="music-cover">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <div class="music-info">
+                        <h2>Bekir (Artist)</h2>
+                        <p>Yeni Single Yayında! 🚀</p>
+                        <div class="streaming-badges">
+                            <span class="stream-badge spotify"><i class="fa-brands fa-spotify"></i> Spotify</span>
+                            <span class="stream-badge apple"><i class="fa-brands fa-apple"></i> Apple Music</span>
+                            <span class="stream-badge youtube"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                        </div>
+                    </div>
+                    <div class="music-stats-box">
+                        <div class="ms-item">
+                            <span>Aylık Dinleyici</span>
+                            <h3 id="music-monthly">0</h3>
+                        </div>
+                        <div class="ms-item">
+                            <span>Toplam Stream</span>
+                            <h3 id="music-total">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Diskografi & Projeler</h3>
+                        <button class="btn-primary" onclick="openModal('songModal')">+ Yeni Şarkı / Demo</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Kapak</th>
+                                    <th>Şarkı Adı</th>
+                                    <th>Çıkış Tarihi</th>
+                                    <th>Platformlar</th>
+                                    <th>Durum</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="music-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="customers" class="tab-content">
+                <div class="panel full-height">
+                    <div class="panel-header">
+                        <h3>Müşteri Listesi (CRM)</h3>
+                        <button class="btn-primary" onclick="openModal('customerModal')">+ Müşteri Ekle</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead><tr><th>Müşteri / Firma</th><th>Proje</th><th>Telefon</th><th>Durum</th><th>İşlem</th></tr></thead>
+                            <tbody id="customer-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="finance" class="tab-content">
+                <div class="panel full-height">
+                    <div class="panel-header">
+                        <h3>Kasa Hareketleri</h3>
+                        <div class="actions">
+                             <button class="btn-danger-outline" onclick="openFinanceModal('expense')">- Gider Ekle</button>
+                             <button class="btn-success" onclick="openFinanceModal('income')">+ Gelir Ekle</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead><tr><th>Tür</th><th>Açıklama</th><th>Tarih</th><th>Tutar</th><th>İşlem</th></tr></thead>
+                            <tbody id="finance-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="project81" class="tab-content">
+                <div class="panel full-height">
+                    <div class="panel-header">
+                        <h3>Türkiye Geneli İlerleme</h3>
+                        <div class="progress-bar-container"><div id="main-progress-bar" class="progress-fill" style="width: 0%"></div></div>
+                    </div>
+                    <input type="text" id="city-search" class="search-input" placeholder="Şehir ara..." onkeyup="renderCities()">
+                    <div class="cities-grid" id="cities-container"></div>
+                </div>
+            </section>
+
+            <section id="social" class="tab-content">
+                <div class="panel full-height">
+                    <div class="panel-header">
+                        <h3>İçerik Planlayıcı</h3>
+                        <button class="btn-primary" onclick="openModal('socialModal')">+ Plan Ekle</button>
+                    </div>
+                    <table class="custom-table">
+                        <thead><tr><th>Platform</th><th>İçerik</th><th>Tarih</th><th>Durum</th><th>İşlem</th></tr></thead>
+                        <tbody id="social-list"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="customerModal" class="modal-overlay">
+        <div class="modal">
+            <h3>Yeni Müşteri</h3>
+            <input type="text" id="cust-name" placeholder="Ad Soyad / Firma Adı">
+            <input type="text" id="cust-project" placeholder="Proje Adı (Örn: Web Sitesi)">
+            <input type="text" id="cust-phone" placeholder="Telefon No">
+            <select id="cust-status">
+                <option value="active">Aktif Çalışılıyor</option>
+                <option value="lead">Görüşülüyor</option>
+                <option value="completed">Tamamlandı</option>
+            </select>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('customerModal')">İptal</button>
+                <button class="btn-save" onclick="addCustomer()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="financeModal" class="modal-overlay">
+        <div class="modal">
+            <h3 id="finance-modal-title">İşlem Ekle</h3>
+            <input type="hidden" id="fin-type">
+            <input type="text" id="fin-desc" placeholder="Açıklama (Örn: Hosting Ödemesi)">
+            <input type="number" id="fin-amount" placeholder="Tutar (TL)">
+            <input type="date" id="fin-date">
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('financeModal')">İptal</button>
+                <button class="btn-save" onclick="addFinance()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cityModal" class="modal-overlay">
+        <div class="modal">
+            <h3 id="modal-city-name">Şehir Düzenle</h3>
+            <input type="text" id="modal-project-name" placeholder="Proje Adı">
+            <select id="modal-status">
+                <option value="pending">Bekliyor</option>
+                <option value="working">Üzerinde Çalışılıyor</option>
+                <option value="done">Tamamlandı</option>
+            </select>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('cityModal')">İptal</button>
+                <button class="btn-save" onclick="saveCityChanges()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="socialModal" class="modal-overlay">
+        <div class="modal">
+            <h3>İçerik Planla</h3>
+            <select id="social-platform">
+                <option value="Instagram">Instagram</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Twitter">X / Twitter</option>
+                <option value="Spotify">Spotify (Yeni Şarkı)</option>
+            </select>
+            <input type="text" id="social-content" placeholder="İçerik konusu...">
+            <input type="date" id="social-date">
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('socialModal')">İptal</button>
+                <button class="btn-save" onclick="addSocialPost()">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="licenseModal" class="modal-overlay">
+        <div class="modal">
+            <h3>Yeni EsnafPro Lisansı</h3>
+            <input type="text" id="lic-company" placeholder="Firma Adı">
+            <input type="date" id="lic-end-date" placeholder="Bitiş Tarihi">
+            <select id="lic-plan">
+                <option value="basic">Başlangıç Paketi</option>
+                <option value="pro">Pro Paket</option>
+            </select>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('licenseModal')">İptal</button>
+                <button class="btn-save" onclick="addLicense()">Lisans Oluştur</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="songModal" class="modal-overlay">
+        <div class="modal">
+            <h3>Müzik Projesi Ekle</h3>
+            <input type="text" id="song-name" placeholder="Şarkı Adı">
+            <input type="date" id="song-date" placeholder="Çıkış Tarihi">
+            <select id="song-status">
+                <option value="published">Yayında</option>
+                <option value="demo">Demo / Hazırlık</option>
+                <option value="mixed">Mix/Mastering Aşamasında</option>
+            </select>
+            <input type="number" id="song-streams" placeholder="Başlangıç Stream Sayısı (Opsiyonel)">
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('songModal')">İptal</button>
+                <button class="btn-save" onclick="addSong()">Projeyi Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-widget">
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fa-solid fa-robot"></i>
+                    <div>
+                        <h4>NevaAI</h4>
+                        <span>Artist & Dev Assistant</span>
+                    </div>
+                </div>
+                <button class="btn-icon-light" onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="chat-body" id="chat-messages">
+                <div class="message ai-message">
+                    <div class="message-content">
+                        Merhaba Bekir! 🎵 <br>
+                        İlk şarkın hayırlı olsun! EsnafPro satışları, müşteri avı veya müzik kariyerinle ilgili ne yapıyoruz?
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <input type="text" id="ai-input" placeholder="Bir şeyler sor..." onkeypress="handleEnter(event)">
+                <button class="btn-send" onclick="askGemini()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <button class="ai-fab" onclick="toggleChat()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
